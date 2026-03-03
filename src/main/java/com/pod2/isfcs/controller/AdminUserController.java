@@ -94,7 +94,7 @@ public class AdminUserController {
 
     @PatchMapping("/department/{department}")
     @PreAuthorize("hasAnyRole('ADMIN', 'MANAGER')")
-    public ResponseEntity<?> updateDepartment(
+    public ResponseEntity<?> getByDepartment(
             @PathVariable Department department
     ) {
         return SuccessResponse.response(
@@ -106,7 +106,7 @@ public class AdminUserController {
 
     @GetMapping("/role/{role}")
     @PreAuthorize("hasRole('ADMIN')")
-    public ResponseEntity<?> updateRole(
+    public ResponseEntity<?> getByRole(
             @PathVariable Role role
     ) {
         return SuccessResponse.response(

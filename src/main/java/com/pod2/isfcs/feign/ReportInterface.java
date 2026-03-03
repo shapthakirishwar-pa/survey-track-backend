@@ -1,6 +1,7 @@
 package com.pod2.isfcs.feign;
 
 
+import com.pod2.isfcs.config.FeignClientConfig;
 import com.pod2.isfcs.dto.AnalyticsDTO;
 import com.pod2.isfcs.dto.ParticipationDTO;
 import org.springframework.cloud.openfeign.FeignClient;
@@ -12,7 +13,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 
 import java.util.List;
 
-@FeignClient("REPORT-SERVICE")
+@FeignClient(name="REPORT-SERVICE", configuration = FeignClientConfig.class)
 public interface ReportInterface {
     @GetMapping("/api/reports/participation/{surveyId}")
     public ResponseEntity<ParticipationDTO> getParticipationBySurvey(@PathVariable Long surveyId);
